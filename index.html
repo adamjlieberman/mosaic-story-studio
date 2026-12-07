@@ -102,50 +102,239 @@
       font-family: 'JetBrains Mono', monospace;
     }
 
-    /* Iridescent holographic text treatment driven by --mosaic-pos */
+    /* Faceted prismatic mosaic text matching the "AI" logo texture */
     .iridescent-text {
-      background: linear-gradient(
-        90deg,
-        #f0b0d8 0%,
-        #d0b0f8 22%,
-        #a8c8f8 45%,
-        #b8e8f8 62%,
-        #e0d0f8 80%,
-        #f8c0e0 100%
-      );
-      background-size: 200% 100%;
-      background-position: calc(50% + var(--mosaic-pos, 0px) * 0.05) 0%;
+      --letter-phase: 0px;
+      --letter-hue-offset: 0deg;
+      --letter-angle-shift: 0deg;
+      --active-pos: calc(var(--mosaic-pos, 0px) + var(--letter-phase));
+
+      background-image:
+        linear-gradient(
+          calc(118deg + var(--letter-angle-shift)),
+          rgba(255, 255, 255, 0.38) 0%,
+          rgba(255, 255, 255, 0.0) 31%,
+          rgba(103, 243, 232, 0.30) 32%,
+          rgba(103, 243, 232, 0.0) 63%,
+          rgba(255, 126, 182, 0.32) 64%,
+          rgba(255, 255, 255, 0.24) 100%
+        ),
+        linear-gradient(
+          calc(32deg - var(--letter-angle-shift)),
+          rgba(168, 139, 255, 0.32) 0%,
+          rgba(255, 255, 255, 0.20) 24%,
+          transparent 25%,
+          transparent 52%,
+          rgba(255, 214, 153, 0.34) 53%,
+          rgba(103, 243, 232, 0.26) 78%,
+          transparent 79%
+        ),
+        repeating-linear-gradient(
+          calc(-28deg + var(--letter-angle-shift)),
+          rgba(255, 255, 255, 0.17) 0px,
+          rgba(255, 255, 255, 0.17) 10px,
+          rgba(120, 220, 255, 0.13) 10px,
+          rgba(120, 220, 255, 0.13) 22px,
+          rgba(244, 114, 182, 0.15) 22px,
+          rgba(244, 114, 182, 0.15) 34px
+        ),
+        linear-gradient(
+          135deg,
+          #6ef3e6 0%,
+          #8cb8ff 22%,
+          #c594ff 44%,
+          #ff86c0 66%,
+          #ffd596 84%,
+          #6ef3e6 100%
+        );
+
+      background-size:
+        180% 180%,
+        160% 160%,
+        90px 90px,
+        240% 240%;
+
+      background-position:
+        calc(50% + var(--active-pos) * 0.08) calc(50% - var(--active-pos) * 0.04),
+        calc(30% - var(--active-pos) * 0.06) calc(40% + var(--active-pos) * 0.05),
+        calc(var(--active-pos) * 0.12) calc(var(--active-pos) * -0.06),
+        calc(50% + var(--active-pos) * 0.05) 50%;
+
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      transition: background-position 0.04s linear;
+
+      filter: hue-rotate(calc(var(--mosaic-pos, 0px) * 0.06deg + var(--letter-hue-offset))) saturate(1.16);
+      will-change: background-position, filter;
     }
 
-    /* Hero-only glow variant over dark/video backgrounds */
+    /* Per-letter optical facet variation */
+    .iridescent-text:nth-child(4n+1) {
+      --letter-phase: 0px;
+      --letter-hue-offset: 0deg;
+      --letter-angle-shift: 0deg;
+    }
+    .iridescent-text:nth-child(4n+2) {
+      --letter-phase: 42px;
+      --letter-hue-offset: 12deg;
+      --letter-angle-shift: 18deg;
+    }
+    .iridescent-text:nth-child(4n+3) {
+      --letter-phase: -36px;
+      --letter-hue-offset: -10deg;
+      --letter-angle-shift: -14deg;
+    }
+    .iridescent-text:nth-child(4n+4) {
+      --letter-phase: 78px;
+      --letter-hue-offset: 22deg;
+      --letter-angle-shift: 27deg;
+    }
+
+    /* Hero-only luminous glow over dark/video backgrounds */
     .iridescent-text--glow {
-      filter: drop-shadow(0 0 32px rgba(200, 160, 240, 0.55)) drop-shadow(0 0 8px rgba(160, 200, 248, 0.4));
+      filter:
+        hue-rotate(calc(var(--mosaic-pos, 0px) * 0.06deg + var(--letter-hue-offset)))
+        saturate(1.22)
+        drop-shadow(0 0 26px rgba(175, 155, 255, 0.48))
+        drop-shadow(0 0 8px rgba(110, 243, 230, 0.35));
     }
 
-    /* Iridescent pill CTA button */
+    /* Flat pastel prismatic mosaic pill CTA buttons (WATCH THE WORK & TRANSMIT BRIEF) */
     .iridescent-cta {
+      --btn-mosaic-pos: 0px;
+      --btn-active-pos: calc(var(--mosaic-pos, 0px) + var(--btn-mosaic-pos));
       border-radius: 9999px;
+      border: none;
+      outline: none;
+      box-shadow: none;
       color: #2a1a3e;
-      background: linear-gradient(
-        90deg,
-        #f0b0d8 0%,
-        #d0b0f8 30%,
-        #a8c8f8 60%,
-        #b8e8f8 80%,
-        #e0d0f8 100%
-      );
-      background-size: 200% 100%;
-      background-position: calc(50% + var(--mosaic-pos, 0px) * 0.05) 0%;
-      transition: background-position 0.04s linear, opacity 0.2s ease, transform 0.2s ease;
+      background-color: #d8c4f8;
+      background-image:
+        linear-gradient(
+          118deg,
+          rgba(255, 255, 255, 0.24) 0%,
+          rgba(255, 255, 255, 0.0) 32%,
+          rgba(168, 232, 248, 0.20) 33%,
+          rgba(168, 232, 248, 0.0) 64%,
+          rgba(240, 176, 216, 0.22) 65%,
+          rgba(255, 255, 255, 0.16) 100%
+        ),
+        linear-gradient(
+          32deg,
+          rgba(208, 176, 248, 0.20) 0%,
+          rgba(255, 255, 255, 0.14) 24%,
+          transparent 25%,
+          transparent 52%,
+          rgba(248, 216, 176, 0.20) 53%,
+          rgba(168, 232, 248, 0.18) 78%,
+          transparent 79%
+        ),
+        linear-gradient(
+          90deg,
+          #f0b0d8 0%,
+          #d0b0f8 30%,
+          #a8c8f8 60%,
+          #b8e8f8 80%,
+          #e0d0f8 100%
+        );
+      background-size:
+        180% 180%,
+        160% 160%,
+        200% 100%;
+      background-position:
+        calc(50% + var(--btn-active-pos) * 0.08) calc(50% - var(--btn-active-pos) * 0.04),
+        calc(30% - var(--btn-active-pos) * 0.06) calc(40% + var(--btn-active-pos) * 0.05),
+        calc(50% + var(--btn-active-pos) * 0.05) 0%;
+      filter: hue-rotate(calc(var(--btn-active-pos) * 0.03deg));
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    /* Matching faceted mosaic variant for wider TRANSMIT BRIEF button with unified tonal contrast across facets */
+    .iridescent-cta--smooth {
+      background-image:
+        linear-gradient(
+          118deg,
+          rgba(255, 255, 255, 0.18) 0%,
+          rgba(255, 255, 255, 0.0) 32%,
+          rgba(184, 224, 248, 0.16) 33%,
+          rgba(184, 224, 248, 0.0) 64%,
+          rgba(232, 184, 224, 0.17) 65%,
+          rgba(255, 255, 255, 0.13) 100%
+        ),
+        linear-gradient(
+          32deg,
+          rgba(204, 184, 248, 0.16) 0%,
+          rgba(255, 255, 255, 0.11) 24%,
+          transparent 25%,
+          transparent 52%,
+          rgba(220, 200, 248, 0.15) 53%,
+          rgba(184, 224, 248, 0.14) 78%,
+          transparent 79%
+        ),
+        linear-gradient(
+          90deg,
+          #d6b8f8 0%,
+          #c4c4fa 26%,
+          #e4bae8 52%,
+          #bad4fa 78%,
+          #d6b8f8 100%
+        );
+      background-size:
+        180% 180%,
+        160% 160%,
+        240% 100%;
+      background-position:
+        calc(50% + var(--btn-active-pos) * 0.08) calc(50% - var(--btn-active-pos) * 0.04),
+        calc(30% - var(--btn-active-pos) * 0.06) calc(40% + var(--btn-active-pos) * 0.05),
+        calc(50% + var(--btn-active-pos) * 0.05) 0%;
     }
 
     .iridescent-cta:hover {
-      opacity: 0.88;
+      opacity: 0.9;
       transform: translateY(-1px);
+      box-shadow: none;
+    }
+
+    /* White-section subtle edge-clustered 3D floating mosaic shard canvas */
+    .white-mosaic-section {
+      position: relative;
+      overflow: hidden;
+      perspective: 920px;
+    }
+
+    .white-mosaic-section > *:not(.mosaic-bg-field) {
+      position: relative;
+      z-index: 2;
+    }
+
+    .mosaic-bg-field {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+      opacity: 0.72;
+      filter: hue-rotate(calc(var(--mosaic-pos, 0px) * 0.06deg));
+      transform-style: preserve-3d;
+      perspective: 920px;
+      will-change: filter;
+    }
+
+    .mosaic-shard {
+      position: absolute;
+      border-radius: 1.5px;
+      transform-style: preserve-3d;
+      backface-visibility: visible;
+      box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.75), 0 4px 14px rgba(155, 145, 225, 0.08);
+      will-change: transform;
+    }
+
+    .mosaic-shard::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.65) 0%, transparent 55%, rgba(168, 139, 255, 0.25) 100%);
+      pointer-events: none;
     }
 
     /* Hero overlays */
@@ -219,7 +408,7 @@
       <div class="absolute top-0 left-0 right-0 z-20 px-5 md:px-14">
         <header class="relative z-10 w-full">
           <div class="w-full px-5 md:px-14 flex items-center justify-between h-16 md:h-20 pt-3 md:pt-1">
-            <!-- Transparent-Background Wordmark (White MOSAIC with Prismatic AI, No Subtext, Padded for Tight Crop) -->
+            <!-- Transparent-Background Wordmark -->
             <a href="#" class="inline-flex items-center shrink-0 py-1.5 px-2 -ml-2" aria-label="Mosaic Story Studio Home">
               <img
                 src="logo-white.png"
@@ -227,7 +416,7 @@
                 class="h-6 md:h-7 w-auto object-contain"
                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
               />
-              <!-- Crisp Vector Fallback with optically balanced kerning across M-O-S-A-I-C -->
+              <!-- Crisp Vector Fallback -->
               <svg style="display:none;" viewBox="0 0 296 96" class="h-7 md:h-8 w-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MOSAIC">
                 <defs>
                   <linearGradient id="aiHoloHeader" x1="154" y1="8" x2="236" y2="88" gradientUnits="userSpaceOnUse">
@@ -277,13 +466,11 @@
         </header>
       </div>
 
-      <!-- Rounded Hero Frame -->
+      <!-- Rounded Hero Frame (Dark Section — No Background Shards) -->
       <div class="m-4 md:m-8 lg:m-12 rounded-2xl overflow-hidden relative bg-[#09090c]" style="height: 90vh;">
-        <!-- Ambient Fallback Canvas (visible if local MP4 files are not yet alongside index.html) -->
         <div class="hero-ambient-reel absolute inset-0 w-full h-full"></div>
         <div class="cinema-grid-overlay absolute inset-0 pointer-events-none"></div>
 
-        <!-- Responsive Hero Background Video (Desktop: Reel-Darkened.mp4 | Mobile: ReelVerticalDarkened2.mp4) -->
         <video
           id="heroBgVideo"
           data-desktop-src="Reel-Darkened.mp4"
@@ -296,7 +483,6 @@
           class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700"
         ></video>
 
-        <!-- Dark Overlays for High Contrast -->
         <div class="hero-top-fade absolute top-0 left-0 right-0 pointer-events-none"></div>
         <div class="hero-radial-overlay absolute inset-0 pointer-events-none"></div>
 
@@ -314,7 +500,7 @@
             </p>
             <div class="pointer-events-auto">
               <a href="#work" class="iridescent-cta inline-block font-mono text-[0.65rem] font-bold tracking-[0.2em] uppercase px-8 py-3.5">
-                EXPLORE MORE
+                WATCH THE WORK
               </a>
             </div>
           </div>
@@ -322,8 +508,8 @@
       </div>
     </section>
 
-    <!-- THE ANTI-SLOP MANIFESTO -->
-    <section id="manifesto" class="border-y border-border bg-background">
+    <!-- THE ANTI-SLOP MANIFESTO (White Section) -->
+    <section id="manifesto" class="white-mosaic-section border-y border-border bg-background" data-mosaic-density="16" data-mosaic-seed="101">
       <div class="px-8 md:px-14 py-6 border-b border-border">
         <p class="font-mono text-[0.6rem] tracking-[0.25em] text-muted-foreground uppercase">
           The Anti-Slop Manifesto
@@ -348,7 +534,7 @@
             SOUL OVER NOVELTY
           </h3>
           <p class="font-sans text-sm text-muted-foreground leading-relaxed">
-            Performances with genuine comedic beats, physical presence, and grounded emotion.
+            Performances with genuine comedic beats, human insight, and grounded emotion.
           </p>
         </div>
 
@@ -359,7 +545,7 @@
             TACTILE CONTINUITY
           </h3>
           <p class="font-sans text-sm text-muted-foreground leading-relaxed">
-            Zero uncanny morphing, rubbery limbs, or drifting brand assets.
+            Zero uncanny morphing, changing character consistency, or drifting brand assets.
           </p>
         </div>
 
@@ -370,14 +556,14 @@
             BROADCAST FINISH
           </h3>
           <p class="font-sans text-sm text-muted-foreground leading-relaxed">
-            Mastered with bespoke sound design, custom foley, 35mm film emulation, and pristine color grading.
+            Mastered with custom sound design, 35mm film emulation, and theatrical color grading.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- SELECTED WORK -->
-    <section id="work" class="py-20 md:py-28 bg-background">
+    <!-- SELECTED WORK (White Section) -->
+    <section id="work" class="white-mosaic-section py-20 md:py-28 bg-background" data-mosaic-density="36" data-mosaic-seed="202">
       <div class="px-8 md:px-14 mb-12">
         <p class="font-mono text-[0.6rem] tracking-[0.25em] text-primary uppercase mb-4">
           DIRECTORIAL LABS
@@ -389,20 +575,20 @@
           <span class="text-foreground"> WORK</span>
         </h2>
         <p class="font-sans text-muted-foreground text-base max-w-xl">
-          Concepted, directed, and post-finished with uncompromising taste.
+          Big creative ideas executed with uncompromising visual craft.
         </p>
       </div>
 
-      <!-- 2x2 Commercial Spot Grid (Skittles Displayed First) -->
+      <!-- 2x2 Commercial Spot Grid -->
       <div class="px-8 md:px-14 grid grid-cols-1 md:grid-cols-2 gap-4">
 
-        <!-- Card 1: SKITTLES: RAINBOW IMPLOSION -->
+        <!-- Card 1: RAINBOW REVEAL -->
         <div
           role="button"
           tabindex="0"
-          data-spot-title="SKITTLES: RAINBOW IMPLOSION"
-          data-spot-category="BROADCAST HUMOR // IRREVERENT CPG"
-          data-spot-desc="Deadpan corporate monotony meets an aggressive deluge of candy."
+          data-spot-title="RAINBOW REVEAL"
+          data-spot-category="ABSURDIST HUMOR // CPG"
+          data-spot-desc="Two ghost costumes, one identity crisis, and sudden candy chaos."
           data-spot-vimeo="1246414074"
           data-spot-video=""
           class="spot-card reveal-item group relative overflow-hidden rounded-xl aspect-video bg-muted cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary"
@@ -410,7 +596,7 @@
           <div class="absolute inset-0 w-full h-full transition-transform duration-700 group-hover:scale-105" style="background: radial-gradient(circle at 75% 25%, #e11d48 0%, #7c3aed 48%, #18181b 100%);"></div>
           <img
             src="https://vumbnail.com/1246414074_large.jpg"
-            alt="SKITTLES: RAINBOW IMPLOSION"
+            alt="RAINBOW REVEAL"
             class="spot-thumb opacity-0 absolute inset-0 w-full h-full object-cover transition-all duration-700 group-hover:scale-105 pointer-events-none"
             onload="this.classList.remove('opacity-0')"
             onerror="this.style.display='none'"
@@ -421,13 +607,13 @@
           <div class="absolute inset-0">
             <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent pt-16 px-6 pb-5 pointer-events-none">
               <p class="font-mono text-[0.55rem] tracking-[0.2em] text-white/50 uppercase mb-1">
-                BROADCAST HUMOR // IRREVERENT CPG
+                ABSURDIST HUMOR // CPG
               </p>
               <h3 class="font-display font-extrabold text-xl md:text-2xl uppercase tracking-tight text-white">
-                SKITTLES: RAINBOW IMPLOSION
+                RAINBOW REVEAL
               </h3>
               <p class="font-sans text-sm text-white/60 leading-relaxed mt-1 max-w-sm">
-                Deadpan corporate monotony meets an aggressive deluge of candy.
+                Two ghost costumes, one identity crisis, and sudden candy chaos.
               </p>
             </div>
             <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
@@ -445,8 +631,8 @@
           role="button"
           tabindex="0"
           data-spot-title="COCONUT CRUNCH"
-          data-spot-category="BEVERAGE &amp; SNACK // HIGH-VELOCITY CPG"
-          data-spot-desc="A visceral collision of tropical freshness and explosive texture."
+          data-spot-category="ABSURDIST HUMOR // CPG"
+          data-spot-desc="A visceral collision of corporate mundanity and tropical taste."
           data-spot-vimeo="1179387958"
           data-spot-video=""
           class="spot-card reveal-item group relative overflow-hidden rounded-xl aspect-video bg-muted cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary"
@@ -466,13 +652,13 @@
           <div class="absolute inset-0">
             <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent pt-16 px-6 pb-5 pointer-events-none">
               <p class="font-mono text-[0.55rem] tracking-[0.2em] text-white/50 uppercase mb-1">
-                BEVERAGE &amp; SNACK // HIGH-VELOCITY CPG
+                ABSURDIST HUMOR // CPG
               </p>
               <h3 class="font-display font-extrabold text-xl md:text-2xl uppercase tracking-tight text-white">
                 COCONUT CRUNCH
               </h3>
               <p class="font-sans text-sm text-white/60 leading-relaxed mt-1 max-w-sm">
-                A visceral collision of tropical freshness and explosive texture.
+                A visceral collision of corporate mundanity and tropical taste.
               </p>
             </div>
             <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
@@ -491,7 +677,7 @@
           tabindex="0"
           data-spot-title="COSMIC CANINE"
           data-spot-category="NARRATIVE SHORT // PET WELLNESS"
-          data-spot-desc="A quiet, zero-gravity vignette about unconditional comfort."
+          data-spot-desc="A zero-gravity vignette about a dog's separation anxiety."
           data-spot-vimeo="1246452766"
           data-spot-video=""
           class="spot-card reveal-item group relative overflow-hidden rounded-xl aspect-video bg-muted cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary"
@@ -517,7 +703,7 @@
                 COSMIC CANINE
               </h3>
               <p class="font-sans text-sm text-white/60 leading-relaxed mt-1 max-w-sm">
-                A quiet, zero-gravity vignette about unconditional comfort.
+                A zero-gravity vignette about a dog's separation anxiety.
               </p>
             </div>
             <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
@@ -535,8 +721,8 @@
           role="button"
           tabindex="0"
           data-spot-title="JAUNT SPEAKERS"
-          data-spot-category="INDUSTRIAL DESIGN // AUDIOPHILE HARDWARE"
-          data-spot-desc="Sound made physical. Visualizing sub-bass acoustic pressure through matte black anodized aluminum and undulating ferrofluid cymatics."
+          data-spot-category="PAPERCRAFT NARRATIVE // AUDIOPHILE HARDWARE"
+          data-spot-desc="In paper-mâché Venice, a gondolier showcases sound for any scene."
           data-spot-vimeo="1246456244"
           data-spot-video=""
           class="spot-card reveal-item group relative overflow-hidden rounded-xl aspect-video bg-muted cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary"
@@ -556,13 +742,13 @@
           <div class="absolute inset-0">
             <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent pt-16 px-6 pb-5 pointer-events-none">
               <p class="font-mono text-[0.55rem] tracking-[0.2em] text-white/50 uppercase mb-1">
-                INDUSTRIAL DESIGN // AUDIOPHILE HARDWARE
+                PAPERCRAFT NARRATIVE // AUDIOPHILE HARDWARE
               </p>
               <h3 class="font-display font-extrabold text-xl md:text-2xl uppercase tracking-tight text-white">
                 JAUNT SPEAKERS
               </h3>
               <p class="font-sans text-sm text-white/60 leading-relaxed mt-1 max-w-md">
-                Sound made physical. Visualizing sub-bass acoustic pressure through matte black anodized aluminum and undulating ferrofluid cymatics.
+                In paper-mâché Venice, a gondolier showcases sound for any scene.
               </p>
             </div>
             <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
@@ -578,7 +764,7 @@
       </div>
     </section>
 
-    <!-- THE STUDIO PIPELINE (Inverted Dark Section) -->
+    <!-- THE STUDIO PIPELINE (Inverted Dark Section — No Background Shards) -->
     <section id="pipeline" class="py-20 md:py-28 bg-foreground text-background">
       <div class="px-8 md:px-14">
         <div class="max-w-3xl mb-16">
@@ -599,7 +785,7 @@
             <span class="block md:inline text-background"> CRAFT.</span>
           </h2>
           <p class="font-sans text-base leading-relaxed opacity-60">
-            Generative models only look like 'AI' when there is no director in the room. We treat models as an agile digital camera department, directed by agency treatments, locked down frame by frame, and finished in post.
+            Generative models only look like 'AI' when there is no director in the room. We treat models as an agile digital camera department, directed by agency treatments, locked down frame by frame, and finished in post with uncompromising taste.
           </p>
         </div>
 
@@ -651,8 +837,8 @@
       </div>
     </section>
 
-    <!-- CAPABILITIES / THE PRODUCTION MODEL -->
-    <section id="capabilities" class="py-20 md:py-28 bg-background text-foreground">
+    <!-- CAPABILITIES / THE PRODUCTION MODEL (White Section) -->
+    <section id="capabilities" class="white-mosaic-section py-20 md:py-28 bg-background text-foreground" data-mosaic-density="28" data-mosaic-seed="303">
       <div class="px-8 md:px-14">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
           <!-- Left Column -->
@@ -718,8 +904,8 @@
       </div>
     </section>
 
-    <!-- PROJECT INTAKE / BRIEF -->
-    <section id="brief" class="py-20 md:py-28 border-t border-border bg-background">
+    <!-- PROJECT INTAKE / BRIEF (White Section) -->
+    <section id="brief" class="white-mosaic-section py-20 md:py-28 border-t border-border bg-background" data-mosaic-density="32" data-mosaic-seed="404">
       <div class="px-8 md:px-14">
         <div class="max-w-2xl mb-14">
           <p class="font-mono text-[0.6rem] tracking-[0.25em] text-primary uppercase mb-6">
@@ -764,7 +950,7 @@
                 name="email"
                 type="email"
                 required
-                placeholder="maya@agency.com"
+                placeholder="maya@brand.com"
                 class="w-full bg-transparent border-b border-border text-foreground font-sans text-sm py-3 placeholder:text-muted-foreground/50 focus:outline-none focus:border-primary transition-colors duration-200"
               />
             </div>
@@ -826,7 +1012,7 @@
             </p>
             <button
               type="submit"
-              class="font-mono text-xs font-bold tracking-[0.25em] uppercase px-10 py-4 bg-primary text-primary-foreground hover:bg-primary/90 transition-colors duration-200 shrink-0 rounded-none"
+              class="iridescent-cta iridescent-cta--smooth inline-block font-mono text-[0.65rem] font-bold tracking-[0.2em] uppercase px-8 py-3.5 shrink-0 cursor-pointer"
             >
               TRANSMIT BRIEF
             </button>
@@ -848,10 +1034,10 @@
       </div>
     </section>
 
-    <!-- FOOTER -->
-    <footer class="border-t border-border py-10 px-6 md:px-14 bg-background">
+    <!-- FOOTER (White Section) -->
+    <footer class="white-mosaic-section border-t border-border py-10 px-6 md:px-14 bg-background" data-mosaic-density="14" data-mosaic-seed="505">
       <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <!-- Left: White-Background Wordmark (Crimson MOSAIC + Prismatic AI + STORY STUDIO, Padded for Tight Crop) -->
+        <!-- Left: White-Background Wordmark -->
         <div class="flex items-center gap-5">
           <a href="#" aria-label="Mosaic Story Studio" class="inline-flex items-center p-2 -ml-2 shrink-0">
             <img
@@ -860,7 +1046,6 @@
               class="h-10 md:h-11 w-auto object-contain"
               onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
             />
-            <!-- Crisp Vector Fallback with optically balanced kerning across M-O-S-A-I-C -->
             <svg style="display:none;" viewBox="0 0 296 126" class="h-10 md:h-11 w-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MOSAIC STORY STUDIO">
               <defs>
                 <linearGradient id="aiHoloFooter" x1="154" y1="8" x2="236" y2="88" gradientUnits="userSpaceOnUse">
@@ -908,7 +1093,7 @@
     </footer>
   </main>
 
-  <!-- VIDEO LIGHTBOX MODAL (Ready for MP4 or Vimeo Embeds) -->
+  <!-- VIDEO LIGHTBOX MODAL -->
   <div id="spotModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md items-center justify-center p-4 md:p-10" role="dialog" aria-modal="true" aria-labelledby="modalSpotTitle">
     <div class="w-full max-w-5xl relative">
       <div class="flex items-center justify-between mb-4">
@@ -948,7 +1133,7 @@
   </div>
 
   <script>
-    // 0. Responsive Hero Background Video Loader (Desktop vs Mobile MP4)
+    // 0. Responsive Hero Background Video Loader
     (function initHeroBackgroundVideo() {
       const video = document.getElementById('heroBgVideo');
       if (!video) return;
@@ -988,20 +1173,215 @@
       applyHeroVideoSource();
     })();
 
-    // 1. Scroll-driven holographic gradient shift (--mosaic-pos)
-    (function initIridescentScroll() {
-      let ticking = false;
-      function updateMosaicPos() {
-        document.documentElement.style.setProperty('--mosaic-pos', `${window.scrollY}px`);
-        ticking = false;
+    // 1. White-Section Edge-Clustered 3D Floating Mosaic Shards + Scroll-Driven Refraction
+    (function initMosaicEngine() {
+      const whiteSections = document.querySelectorAll('.white-mosaic-section');
+      const allShards = [];
+      const DRIFT_MULTIPLIER = 1.25;
+
+      function createRng(seed) {
+        let s = seed >>> 0;
+        return function () {
+          s = (s * 1664525 + 1013904223) >>> 0;
+          return s / 4294967296;
+        };
       }
-      window.addEventListener('scroll', () => {
+
+      const shardPalettes = [
+        'linear-gradient(135deg, rgba(110, 243, 230, 0.56), rgba(140, 184, 255, 0.34))',
+        'linear-gradient(145deg, rgba(197, 148, 255, 0.52), rgba(255, 134, 192, 0.32))',
+        'linear-gradient(125deg, rgba(255, 134, 192, 0.50), rgba(255, 213, 150, 0.36))',
+        'linear-gradient(160deg, rgba(140, 184, 255, 0.50), rgba(110, 243, 230, 0.30))',
+        'linear-gradient(115deg, rgba(255, 213, 150, 0.52), rgba(197, 148, 255, 0.30))'
+      ];
+
+      const shardShapes = [
+        'polygon(6% 0%, 100% 4%, 94% 100%, 0% 96%)',
+        'polygon(0% 10%, 96% 0%, 100% 90%, 8% 100%)',
+        'polygon(14% 0%, 100% 12%, 86% 100%, 0% 88%)',
+        'polygon(0% 0%, 100% 8%, 92% 100%, 4% 92%)',
+        'polygon(18% 0%, 100% 22%, 82% 100%, 0% 78%)'
+      ];
+
+      whiteSections.forEach((section) => {
+        const count = parseInt(section.getAttribute('data-mosaic-density') || '24', 10);
+        const seed = parseInt(section.getAttribute('data-mosaic-seed') || '101', 10);
+        const rand = createRng(seed);
+
+        const field = document.createElement('div');
+        field.className = 'mosaic-bg-field';
+        field.setAttribute('aria-hidden', 'true');
+        section.insertBefore(field, section.firstChild);
+
+        for (let i = 0; i < count; i++) {
+          const shard = document.createElement('span');
+          shard.className = 'mosaic-shard';
+
+          // Cluster more densely near left & right margins while keeping subtle interior scatter
+          const edgeCluster = rand() < 0.72;
+          let xPct;
+          if (edgeCluster) {
+            const leftSide = rand() < 0.5;
+            const edgeOffset = Math.pow(rand(), 1.85) * 19;
+            xPct = leftSide ? (0.8 + edgeOffset) : (99.2 - edgeOffset);
+          } else {
+            xPct = 18 + rand() * 64;
+          }
+
+          const yRaw = rand();
+          const yPct = yRaw < 0.5
+            ? Math.pow(yRaw * 2, 1.25) * 50
+            : 100 - Math.pow((1 - yRaw) * 2, 1.25) * 50;
+
+          // 3D Z-plane depth layer: 0 = far/recessed, 1 = mid, 2 = foreground
+          const zRoll = rand();
+          const depthTier = zRoll < 0.42 ? 0 : (zRoll < 0.78 ? 1 : 2);
+
+          const isMicroSpeck = rand() < 0.28;
+          const baseSize = isMicroSpeck
+            ? (3.5 + rand() * 4.5)
+            : (8 + depthTier * 5 + rand() * 11);
+          const aspect = 0.68 + rand() * 0.65;
+          const width = baseSize;
+          const height = baseSize * aspect;
+
+          const baseZ = depthTier === 0
+            ? (-180 - rand() * 140)
+            : (depthTier === 1 ? (-30 + rand() * 60) : (60 + rand() * 110));
+
+          const rotZ = Math.round(rand() * 360);
+          const rotX = Math.round((rand() - 0.5) * 44);
+          const rotY = Math.round((rand() - 0.5) * 44);
+
+          const palette = shardPalettes[Math.floor(rand() * shardPalettes.length)];
+          const clip = shardShapes[Math.floor(rand() * shardShapes.length)];
+
+          shard.style.left = `${xPct.toFixed(2)}%`;
+          shard.style.top = `${yPct.toFixed(2)}%`;
+          shard.style.width = `${width.toFixed(1)}px`;
+          shard.style.height = `${height.toFixed(1)}px`;
+          shard.style.background = palette;
+          shard.style.clipPath = clip;
+          shard.style.opacity = edgeCluster
+            ? (0.34 + depthTier * 0.14 + rand() * 0.24).toFixed(2)
+            : (0.18 + depthTier * 0.08 + rand() * 0.14).toFixed(2);
+          if (depthTier === 0) {
+            shard.style.filter = 'blur(0.6px)';
+          }
+
+          field.appendChild(shard);
+          allShards.push({
+            el: shard,
+            section: section,
+            depthTier: depthTier,
+            baseZ: baseZ,
+            zOscAmp: (18 + depthTier * 22) * (rand() < 0.5 ? 1 : -1),
+            speedY: (0.045 + depthTier * 0.055 + rand() * 0.05) * (rand() < 0.78 ? -1 : 1),
+            speedX: (rand() - 0.5) * (0.045 + depthTier * 0.045),
+            rotZ: rotZ,
+            rotX: rotX,
+            rotY: rotY,
+            spinZ: (rand() - 0.5) * (0.045 + depthTier * 0.03),
+            spinX: (rand() - 0.5) * (0.075 + depthTier * 0.045),
+            spinY: (rand() - 0.5) * (0.075 + depthTier * 0.045),
+            phase: rand() * Math.PI * 2
+          });
+        }
+      });
+
+      let ticking = false;
+      let lastScrollY = window.scrollY || window.pageYOffset || 0;
+      let smoothVelocity = 0;
+
+      function updateMosaicFrame() {
+        const scrollY = window.scrollY || window.pageYOffset || 0;
+        const rawDelta = scrollY - lastScrollY;
+        lastScrollY = scrollY;
+        smoothVelocity = smoothVelocity * 0.82 + rawDelta * 0.18;
+
+        document.documentElement.style.setProperty('--mosaic-pos', `${scrollY}px`);
+
+        const vh = window.innerHeight || 800;
+        for (let i = 0; i < allShards.length; i++) {
+          const item = allShards[i];
+          const rect = item.section.getBoundingClientRect();
+          if (rect.bottom < -220 || rect.top > vh + 220) continue;
+
+          const relScroll = (vh * 0.5) - (rect.top + rect.height * 0.5);
+          const normProgress = relScroll / Math.max(vh, 1);
+
+          const dy = relScroll * item.speedY * DRIFT_MULTIPLIER;
+          const dx = (relScroll * item.speedX + Math.sin(scrollY * 0.004 + item.phase) * (8 + item.depthTier * 6)) * DRIFT_MULTIPLIER;
+          const dz = item.baseZ + Math.sin(normProgress * Math.PI + item.phase) * item.zOscAmp * DRIFT_MULTIPLIER;
+
+          const velocityTilt = Math.max(-16, Math.min(16, smoothVelocity * (0.35 + item.depthTier * 0.25)));
+          const rz = item.rotZ + relScroll * item.spinZ * DRIFT_MULTIPLIER;
+          const rx = item.rotX + relScroll * item.spinX * DRIFT_MULTIPLIER + velocityTilt;
+          const ry = item.rotY + relScroll * item.spinY * DRIFT_MULTIPLIER + Math.cos(scrollY * 0.003 + item.phase) * 14 * DRIFT_MULTIPLIER;
+
+          item.el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, ${dz.toFixed(1)}px) rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg) rotateZ(${rz.toFixed(1)}deg)`;
+        }
+
+        if (Math.abs(smoothVelocity) > 0.05) {
+          window.requestAnimationFrame(updateMosaicFrame);
+        } else {
+          ticking = false;
+        }
+      }
+
+      function onScrollOrTouch() {
         if (!ticking) {
-          window.requestAnimationFrame(updateMosaicPos);
+          window.requestAnimationFrame(updateMosaicFrame);
           ticking = true;
         }
-      }, { passive: true });
-      updateMosaicPos();
+      }
+
+      window.addEventListener('scroll', onScrollOrTouch, { passive: true });
+      window.addEventListener('touchmove', onScrollOrTouch, { passive: true });
+      window.addEventListener('resize', onScrollOrTouch, { passive: true });
+      updateMosaicFrame();
+    })();
+
+    // 1b. Continuous Scroll-Like Mosaic Drift While Hovering Over CTA Buttons
+    (function initButtonHoverMosaicDrift() {
+      const ctaButtons = document.querySelectorAll('.iridescent-cta');
+      ctaButtons.forEach((btn) => {
+        let hoverOffset = 0;
+        let rafId = null;
+        let lastTime = null;
+        let isHovered = false;
+
+        function animateHover(timestamp) {
+          if (!isHovered) {
+            lastTime = null;
+            rafId = null;
+            return;
+          }
+          if (lastTime !== null) {
+            const dt = (timestamp - lastTime) / 1000;
+            hoverOffset += dt * 110;
+            btn.style.setProperty('--btn-mosaic-pos', `${hoverOffset.toFixed(2)}px`);
+          }
+          lastTime = timestamp;
+          rafId = window.requestAnimationFrame(animateHover);
+        }
+
+        btn.addEventListener('mouseenter', () => {
+          if (isHovered) return;
+          isHovered = true;
+          lastTime = null;
+          rafId = window.requestAnimationFrame(animateHover);
+        });
+
+        btn.addEventListener('mouseleave', () => {
+          isHovered = false;
+          if (rafId !== null) {
+            window.cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+          lastTime = null;
+        });
+      });
     })();
 
     // 2. Mobile Navigation Drawer Toggle
