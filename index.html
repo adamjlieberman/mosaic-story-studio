@@ -1528,26 +1528,61 @@
       }
     });
 
-    // 5. Project Brief Form Submission Handler
-    const briefForm = document.getElementById('briefForm');
-    const briefConfirmation = document.getElementById('briefConfirmation');
-    const resetBriefBtn = document.getElementById('resetBriefBtn');
 
-    briefForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      briefConfirmation.classList.remove('hidden');
+    // 5. Project Brief Form Submission Handler
+const briefForm = document.getElementById('briefForm');
+const briefConfirmation = document.getElementById('briefConfirmation');
+const resetBriefBtn = document.getElementById('resetBriefBtn');
+
+if (briefForm) {
+  briefForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const submitBtn = briefForm.querySelector('button[type="submit"]');
+    const originalLabel = submitBtn ? submitBtn.textContent : 'TRANSMIT BRIEF';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'TRANSMITTING...';
+    }
+
+    const payload = Object.fromEntries(new FormData(briefForm).entries());
+
+    try {
+      const res = await fetch('/api/brief', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+      if (!res.ok) {
+        const errBody = await res.text();
+        throw new Error(errBody || 'Submission failed');
+      }
+
+      if (briefConfirmation) briefConfirmation.classList.remove('hidden');
       briefForm.querySelectorAll('input, select, textarea, button[type="submit"]').forEach((el) => {
         el.disabled = true;
       });
-    });
+    } catch (err) {
+      console.error('Brief submission error:', err);
+      alert('Unable to transmit brief right now. Please email hello@mosaicstorystudio.com directly.');
+      if (submitBtn) submitBtn.disabled = false;
+    } finally {
+      if (submitBtn) submitBtn.textContent = originalLabel;
+    }
+  });
+}
 
-    resetBriefBtn.addEventListener('click', () => {
-      briefForm.reset();
-      briefConfirmation.classList.add('hidden');
-      briefForm.querySelectorAll('input, select, textarea, button[type="submit"]').forEach((el) => {
-        el.disabled = false;
-      });
+if (resetBriefBtn && briefForm) {
+  resetBriefBtn.addEventListener('click', () => {
+    briefForm.reset();
+    if (briefConfirmation) briefConfirmation.classList.add('hidden');
+    briefForm.querySelectorAll('input, select, textarea, button[type="submit"]').forEach((el) => {
+      el.disabled = false;
     });
+  });
+}
+    
+    
   </script>
 </body>
 </html>
