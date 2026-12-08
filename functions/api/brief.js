@@ -1,24 +1,24 @@
 export async function onRequestPost(context) {
   try {
-    const data = await context.request.json();
-    const { nameAgency, email, engagementScope, projectTier, notes } = data || {};
-
-    if (!email || !nameAgency) {
-      return new Response(JSON.stringify({ error: "Missing required fields." }), {
-        status: 400,
-        headers: { "Content-Type": "application/json" }
-      });
-    }
-
-    const apiKey = context.env.RESEND_API_KEY;
+    const apiKey = (context.env.RESEND_API_KEY || "").trim();
     if (!apiKey) {
-      return new Response(JSON.stringify({ error: "Email service not configured." }), {
+      return new Response(JSON.stringify({ error: "Missing RESEND_API_KEY" }), {
         status: 500,
         headers: { "Content-Type": "application/json" }
       });
     }
 
-    const subject = `Project Brief: ${nameAgency} (${engagementScope || "General"} — ${projectTier || "Unspecified"})`;
+    const data = await context.request.json();
+    const { nameAgency, email, engagementScope, projectTier, notes } = data || {};
+
+    if (!email || !nameAgency) {
+      return new Response(JSON.stringify({ error: "Name and email are required." }), {
+        status: 400,
+        headers: { "Content-Type": "application/json" }
+      });
+    }
+
+    const subject = `Project Brief: ${nameAgency} (${engagementScope || "General"} - ${projectTier || "Unspecified"})`;
     const text = [
       `Name / Agency: ${nameAgency}`,
       `Email: ${email}`,
@@ -33,7 +33,8 @@ export async function onRequestPost(context) {
       method: "POST",
       headers: {
         "Authorization": `Bearer ${apiKey}`,
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
+        "User-Agent": "MosaicStoryStudio/1.0"
       },
       body: JSON.stringify({
         from: "Mosaic Story Studio <hello@mosaicstorystudio.com>",
@@ -44,22 +45,23 @@ export async function onRequestPost(context) {
       })
     });
 
+    const resText = await resendRes.text();
     if (!resendRes.ok) {
-      const errBody = await resendRes.text();
-      return new Response(JSON.stringify({ error: "Failed to send email.", details: errBody }), {
+      console.error("Resend API error:", resendRes.status, resText);
+      return new Response(resText, {
         status: 502,
         headers: { "Content-Type": "application/json" }
       });
     }
 
-    const result = await resendRes.json();
-    return new Response(JSON.stringify({ ok: true, id: result.id }), {
+    return new Response(resText, {
       status: 200,
       headers: { "Content-Type": "application/json" }
     });
   } catch (err) {
-    return new Response(JSON.stringify({ error: "Invalid request." }), {
-      status: 400,
+    console.error("Brief function exception:", err);
+    return new Response(JSON.stringify({ error: err?.message || String(err) }), {
+      status: 500,
       headers: { "Content-Type": "application/json" }
     });
   }
