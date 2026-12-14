@@ -102,9 +102,9 @@
       font-family: 'JetBrains Mono', monospace;
     }
 
-    /* Responsive fluid display headlines — prevents clipping or hyphenation on narrow mobile screens */
+    /* Responsive fluid display headlines — maximized per line length with ~10% edge breathing room */
     .hero-headline {
-      font-size: clamp(1.22rem, 5.45vw, 3.71rem);
+      font-size: clamp(1.52rem, 6.75vw, 3.71rem);
       hyphens: none;
       -webkit-hyphens: none;
       word-break: normal;
@@ -112,7 +112,15 @@
     }
 
     .section-headline {
-      font-size: clamp(1.38rem, 5.2vw, 4.25rem);
+      font-size: clamp(2.1rem, 9.2vw, 4.5rem);
+      hyphens: none;
+      -webkit-hyphens: none;
+      word-break: normal;
+      overflow-wrap: normal;
+    }
+
+    .section-headline--broadcast {
+      font-size: clamp(1.92rem, 8.6vw, 3.75rem);
       hyphens: none;
       -webkit-hyphens: none;
       word-break: normal;
@@ -120,7 +128,7 @@
     }
 
     .section-headline--compact {
-      font-size: clamp(1.42rem, 5vw, 2.75rem);
+      font-size: clamp(1.58rem, 6.95vw, 2.75rem);
       hyphens: none;
       -webkit-hyphens: none;
       word-break: normal;
@@ -796,7 +804,7 @@
           <p class="font-mono text-[0.6rem] tracking-[0.25em] text-primary uppercase mb-6">
             The Studio Pipeline
           </p>
-          <h2 class="section-headline font-display font-extrabold uppercase tracking-tight mb-8 leading-[1.04]">
+          <h2 class="section-headline--broadcast font-display font-extrabold uppercase tracking-tight mb-8 leading-[1.04]">
             <span class="block md:inline">
               <span class="whitespace-nowrap">
                 <span class="iridescent-text">B</span><span class="iridescent-text">R</span><span class="iridescent-text">O</span><span class="iridescent-text">A</span><span class="iridescent-text">D</span><span class="iridescent-text">C</span><span class="iridescent-text">A</span><span class="iridescent-text">S</span><span class="iridescent-text">T</span>
