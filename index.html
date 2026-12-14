@@ -102,9 +102,9 @@
       font-family: 'JetBrains Mono', monospace;
     }
 
-    /* Responsive fluid display headlines — maximized per line length with ~10% edge breathing room */
+    /* Responsive fluid display headlines — calibrated to ~80% mobile width for symmetrical edge breathing room */
     .hero-headline {
-      font-size: clamp(1.52rem, 6.75vw, 3.71rem);
+      font-size: clamp(1.36rem, 6.0vw, 3.71rem);
       hyphens: none;
       -webkit-hyphens: none;
       word-break: normal;
@@ -112,7 +112,7 @@
     }
 
     .section-headline {
-      font-size: clamp(2.1rem, 9.2vw, 4.5rem);
+      font-size: clamp(1.88rem, 8.2vw, 4.5rem);
       hyphens: none;
       -webkit-hyphens: none;
       word-break: normal;
@@ -120,7 +120,7 @@
     }
 
     .section-headline--broadcast {
-      font-size: clamp(1.92rem, 8.6vw, 3.75rem);
+      font-size: clamp(1.72rem, 7.6vw, 3.75rem);
       hyphens: none;
       -webkit-hyphens: none;
       word-break: normal;
@@ -128,7 +128,7 @@
     }
 
     .section-headline--compact {
-      font-size: clamp(1.58rem, 6.95vw, 2.75rem);
+      font-size: clamp(1.42rem, 6.2vw, 2.75rem);
       hyphens: none;
       -webkit-hyphens: none;
       word-break: normal;
@@ -438,9 +438,9 @@
     <!-- HERO SECTION -->
     <section class="relative pt-0">
       <!-- Overlay Header -->
-      <div class="absolute top-0 left-0 right-0 z-20 px-4 sm:px-5 md:px-14">
+      <div class="absolute top-0 left-0 right-0 z-20 px-5 md:px-14">
         <header class="relative z-10 w-full">
-          <div class="w-full px-4 sm:px-5 md:px-14 flex items-center justify-between h-16 md:h-20 pt-3 md:pt-1">
+          <div class="w-full px-5 md:px-14 flex items-center justify-between h-16 md:h-20 pt-3 md:pt-1">
             <!-- Transparent-Background Wordmark -->
             <a href="#" class="inline-flex items-center shrink-0 py-1.5 px-2 -ml-2" aria-label="Mosaic Story Studio Home">
               <img
@@ -500,7 +500,7 @@
       </div>
 
       <!-- Rounded Hero Frame (Dark Section — No Background Shards) -->
-      <div class="m-3 sm:m-4 md:m-8 lg:m-12 rounded-2xl overflow-hidden relative bg-[#09090c]" style="height: 90vh;">
+      <div class="m-4 md:m-8 lg:m-12 rounded-2xl overflow-hidden relative bg-[#09090c]" style="height: 90vh;">
         <div class="hero-ambient-reel absolute inset-0 w-full h-full"></div>
         <div class="cinema-grid-overlay absolute inset-0 pointer-events-none"></div>
 
@@ -520,13 +520,13 @@
         <div class="hero-radial-overlay absolute inset-0 pointer-events-none"></div>
 
         <!-- Bottom-Left Hero Copy -->
-        <div class="absolute inset-0 flex flex-col justify-end pb-14 sm:pb-16 md:pb-20 px-5 sm:px-8 md:px-14 pointer-events-none">
-          <div class="w-full max-w-full">
-            <h1 class="hero-headline font-display font-extrabold uppercase leading-[1.04] tracking-tight mb-3">
-              <span class="block whitespace-nowrap">
+        <div class="absolute inset-0 flex flex-col justify-end pb-16 md:pb-20 px-8 md:px-14 pointer-events-none">
+          <div>
+            <h1 class="font-display font-extrabold uppercase leading-none tracking-tight mb-3" style="font-size: clamp(1.75rem, 4.5vw, 3.71rem);">
+              <span class="block">
                 <span class="iridescent-text iridescent-text--glow">S</span><span class="iridescent-text iridescent-text--glow">T</span><span class="iridescent-text iridescent-text--glow">O</span><span class="iridescent-text iridescent-text--glow">R</span><span class="iridescent-text iridescent-text--glow">Y</span><span class="iridescent-text iridescent-text--glow">T</span><span class="iridescent-text iridescent-text--glow">E</span><span class="iridescent-text iridescent-text--glow">L</span><span class="iridescent-text iridescent-text--glow">L</span><span class="iridescent-text iridescent-text--glow">I</span><span class="iridescent-text iridescent-text--glow">N</span><span class="iridescent-text iridescent-text--glow">G</span>
               </span>
-              <span class="block text-white leading-[1.04] mt-1">WITHOUT LIMITS</span>
+              <span class="block text-white leading-none mt-1">WITHOUT LIMITS</span>
             </h1>
             <p class="font-sans text-white/70 text-sm md:text-base max-w-md leading-relaxed mt-0 mb-5">
               Cinematic storytelling powered by next generation AI video.
@@ -543,7 +543,7 @@
 
     <!-- THE ANTI-SLOP MANIFESTO (White Section) -->
     <section id="manifesto" class="white-mosaic-section border-y border-border bg-background" data-mosaic-density="16" data-mosaic-seed="101">
-      <div class="px-6 sm:px-8 md:px-14 py-6 border-b border-border">
+      <div class="px-8 md:px-14 py-6 border-b border-border">
         <p class="font-mono text-[0.6rem] tracking-[0.25em] text-muted-foreground uppercase">
           The Anti-Slop Manifesto
         </p>
@@ -597,11 +597,11 @@
 
     <!-- SELECTED WORK (White Section) -->
     <section id="work" class="white-mosaic-section py-20 md:py-28 bg-background" data-mosaic-density="36" data-mosaic-seed="202">
-      <div class="px-6 sm:px-8 md:px-14 mb-12">
+      <div class="px-8 md:px-14 mb-12">
         <p class="font-mono text-[0.6rem] tracking-[0.25em] text-primary uppercase mb-4">
           DIRECTORIAL LABS
         </p>
-        <h2 class="section-headline font-display font-extrabold uppercase tracking-tight text-foreground leading-[1.04] mb-4">
+        <h2 class="font-display font-extrabold uppercase tracking-tight text-foreground leading-none mb-4" style="font-size: clamp(1.85rem, 4vw, 4.5rem);">
           <span>
             <span class="iridescent-text">S</span><span class="iridescent-text">E</span><span class="iridescent-text">L</span><span class="iridescent-text">E</span><span class="iridescent-text">C</span><span class="iridescent-text">T</span><span class="iridescent-text">E</span><span class="iridescent-text">D</span>
           </span>
@@ -613,13 +613,13 @@
       </div>
 
       <!-- 2x2 Commercial Spot Grid -->
-      <div class="px-6 sm:px-8 md:px-14 grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="px-8 md:px-14 grid grid-cols-1 md:grid-cols-2 gap-4">
 
-        <!-- Card 1: RAINBOW REVEAL -->
+        <!-- Card 1: SKITTLES: RAINBOW REVEAL -->
         <div
           role="button"
           tabindex="0"
-          data-spot-title="RAINBOW REVEAL"
+          data-spot-title="SKITTLES: RAINBOW REVEAL"
           data-spot-category="ABSURDIST HUMOR // CPG"
           data-spot-desc="Two ghost costumes, one identity crisis, and sudden candy chaos."
           data-spot-vimeo="1246414074"
@@ -629,7 +629,7 @@
           <div class="absolute inset-0 w-full h-full transition-transform duration-700 group-hover:scale-105" style="background: radial-gradient(circle at 75% 25%, #e11d48 0%, #7c3aed 48%, #18181b 100%);"></div>
           <img
             src="https://vumbnail.com/1246414074_large.jpg"
-            alt="RAINBOW REVEAL"
+            alt="SKITTLES: RAINBOW REVEAL"
             class="spot-thumb opacity-0 absolute inset-0 w-full h-full object-cover transition-all duration-700 group-hover:scale-105 pointer-events-none"
             onload="this.classList.remove('opacity-0')"
             onerror="this.style.display='none'"
@@ -643,7 +643,7 @@
                 ABSURDIST HUMOR // CPG
               </p>
               <h3 class="font-display font-extrabold text-xl md:text-2xl uppercase tracking-tight text-white">
-                RAINBOW REVEAL
+                SKITTLES: RAINBOW REVEAL
               </h3>
               <p class="font-sans text-sm text-white/60 leading-relaxed mt-1 max-w-sm">
                 Two ghost costumes, one identity crisis, and sudden candy chaos.
@@ -805,17 +805,13 @@
             The Studio Pipeline
           </p>
           <h2 class="section-headline--broadcast font-display font-extrabold uppercase tracking-tight mb-8 leading-[1.04]">
-            <span class="block md:inline">
-              <span class="whitespace-nowrap">
-                <span class="iridescent-text">B</span><span class="iridescent-text">R</span><span class="iridescent-text">O</span><span class="iridescent-text">A</span><span class="iridescent-text">D</span><span class="iridescent-text">C</span><span class="iridescent-text">A</span><span class="iridescent-text">S</span><span class="iridescent-text">T</span>
-              </span>
-              <span class="inline md:hidden"><br /></span>
-              <span class="hidden md:inline"> </span>
-              <span class="whitespace-nowrap">
-                <span class="iridescent-text">L</span><span class="iridescent-text">E</span><span class="iridescent-text">V</span><span class="iridescent-text">E</span><span class="iridescent-text">L</span>
-              </span>
+            <span class="block md:inline whitespace-nowrap">
+              <span class="iridescent-text">B</span><span class="iridescent-text">R</span><span class="iridescent-text">O</span><span class="iridescent-text">A</span><span class="iridescent-text">D</span><span class="iridescent-text">C</span><span class="iridescent-text">A</span><span class="iridescent-text">S</span><span class="iridescent-text">T</span>
             </span>
-            <span class="block md:inline text-background"> CRAFT.</span>
+            <span class="block md:inline whitespace-nowrap">
+              <span class="iridescent-text">L</span><span class="iridescent-text">E</span><span class="iridescent-text">V</span><span class="iridescent-text">E</span><span class="iridescent-text">L</span>
+            </span>
+            <span class="block md:inline text-background">CRAFT.</span>
           </h2>
           <p class="font-sans text-base leading-relaxed opacity-60">
             Generative models only look like 'AI' when there is no director in the room. We treat models as an agile digital camera department, directed by agency treatments, locked down frame by frame, and finished in post with uncompromising taste.
@@ -872,16 +868,16 @@
 
     <!-- CAPABILITIES / THE PRODUCTION MODEL (White Section) -->
     <section id="capabilities" class="white-mosaic-section py-20 md:py-28 bg-background text-foreground" data-mosaic-density="28" data-mosaic-seed="303">
-      <div class="px-6 sm:px-8 md:px-14">
+      <div class="px-8 md:px-14">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
           <!-- Left Column -->
           <div class="min-w-0">
             <p class="font-mono text-[0.6rem] tracking-[0.25em] text-primary uppercase mb-6">
               THE PRODUCTION MODEL
             </p>
-            <h2 class="section-headline--compact font-display font-extrabold uppercase tracking-tight text-foreground leading-[1.04] mb-8">
+            <h2 class="font-display font-extrabold uppercase tracking-tight text-foreground leading-none mb-8" style="font-size: clamp(1.85rem, 3vw, 2.75rem);">
               <span class="block">
-                <span class="whitespace-nowrap">
+                <span>
                   <span class="iridescent-text">H</span><span class="iridescent-text">I</span><span class="iridescent-text">G</span><span class="iridescent-text">H</span><span>&nbsp;</span><span class="iridescent-text">C</span><span class="iridescent-text">O</span><span class="iridescent-text">N</span><span class="iridescent-text">C</span><span class="iridescent-text">E</span><span class="iridescent-text">P</span><span class="iridescent-text">T</span><span class="text-foreground">.</span>
                 </span>
               </span>
@@ -939,14 +935,14 @@
 
     <!-- PROJECT INTAKE / BRIEF (White Section) -->
     <section id="brief" class="white-mosaic-section py-20 md:py-28 border-t border-border bg-background" data-mosaic-density="32" data-mosaic-seed="404">
-      <div class="px-6 sm:px-8 md:px-14">
+      <div class="px-8 md:px-14">
         <div class="max-w-2xl mb-14">
           <p class="font-mono text-[0.6rem] tracking-[0.25em] text-primary uppercase mb-6">
             Project Intake
           </p>
-          <h2 class="section-headline font-display font-extrabold uppercase tracking-tight text-foreground leading-[1.04] mb-6">
+          <h2 class="font-display font-extrabold uppercase tracking-tight text-foreground leading-none mb-6" style="font-size: clamp(1.85rem, 4vw, 3.75rem);">
             <span class="block md:inline">
-              <span class="whitespace-nowrap">
+              <span>
                 <span class="iridescent-text">I</span><span class="iridescent-text">N</span><span class="iridescent-text">I</span><span class="iridescent-text">T</span><span class="iridescent-text">I</span><span class="iridescent-text">A</span><span class="iridescent-text">T</span><span class="iridescent-text">E</span>
               </span>
               <span class="text-foreground"> A</span>
@@ -1561,61 +1557,26 @@
       }
     });
 
-
     // 5. Project Brief Form Submission Handler
-const briefForm = document.getElementById('briefForm');
-const briefConfirmation = document.getElementById('briefConfirmation');
-const resetBriefBtn = document.getElementById('resetBriefBtn');
+    const briefForm = document.getElementById('briefForm');
+    const briefConfirmation = document.getElementById('briefConfirmation');
+    const resetBriefBtn = document.getElementById('resetBriefBtn');
 
-if (briefForm) {
-  briefForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const submitBtn = briefForm.querySelector('button[type="submit"]');
-    const originalLabel = submitBtn ? submitBtn.textContent : 'TRANSMIT BRIEF';
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'TRANSMITTING...';
-    }
-
-    const payload = Object.fromEntries(new FormData(briefForm).entries());
-
-    try {
-      const res = await fetch('/api/brief', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-
-      if (!res.ok) {
-        const errBody = await res.text();
-        throw new Error(errBody || 'Submission failed');
-      }
-
-      if (briefConfirmation) briefConfirmation.classList.remove('hidden');
+    briefForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      briefConfirmation.classList.remove('hidden');
       briefForm.querySelectorAll('input, select, textarea, button[type="submit"]').forEach((el) => {
         el.disabled = true;
       });
-    } catch (err) {
-      console.error('Brief submission error:', err);
-      alert('Unable to transmit brief right now. Please email hello@mosaicstorystudio.com directly.');
-      if (submitBtn) submitBtn.disabled = false;
-    } finally {
-      if (submitBtn) submitBtn.textContent = originalLabel;
-    }
-  });
-}
-
-if (resetBriefBtn && briefForm) {
-  resetBriefBtn.addEventListener('click', () => {
-    briefForm.reset();
-    if (briefConfirmation) briefConfirmation.classList.add('hidden');
-    briefForm.querySelectorAll('input, select, textarea, button[type="submit"]').forEach((el) => {
-      el.disabled = false;
     });
-  });
-}
-    
-    
+
+    resetBriefBtn.addEventListener('click', () => {
+      briefForm.reset();
+      briefConfirmation.classList.add('hidden');
+      briefForm.querySelectorAll('input, select, textarea, button[type="submit"]').forEach((el) => {
+        el.disabled = false;
+      });
+    });
   </script>
 </body>
 </html>
